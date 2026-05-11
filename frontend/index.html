@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceIQ — Emotion-Driven Learning Assessment</title>
+  <meta name="description" content="AI-powered facial expression analysis for adaptive emotional feedback in learning environments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ NAVBAR ═══════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon"><span class="icon-pulse"></span></div>
+      <span class="brand-text">Face<span class="brand-accent">IQ</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="landing">Home</a>
+      <a href="#" class="nav-link" data-page="analysis">Live Analysis</a>
+      <a href="#" class="nav-link" data-page="dashboard">Dashboard</a>
+      <a href="#" class="nav-link" data-page="report">Report</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot" id="apiStatus"></span>
+      <span class="status-text" id="apiStatusText">Offline</span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════ PAGE: LANDING ═══════════════════════════════════ -->
+  <div class="page active" id="page-landing">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Computer Vision &amp; AI — Real-Time Emotion Intelligence
+      </div>
+      <h1 class="hero-title">
+        Facial Expression<br/>
+        <span class="gradient-text">Analysis</span> for<br/>
+        Emotional Feedback
+      </h1>
+      <p class="hero-desc">
+        An adaptive learning assessment platform powered by real-time facial expression recognition.
+        Our AI monitors your emotional state, adjusts quiz difficulty dynamically, and delivers
+        personalized performance insights.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="startAssessment">
+          <span class="btn-glow"></span>
+          Start Assessment
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-ghost" id="viewDemoBtn">View Dashboard</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Emotions Detected</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <div class="stat-num">95%</div>
+          <div class="stat-label">Accuracy Rate</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <div class="stat-num">Real-Time</div>
+          <div class="stat-label">Processing Speed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="features">
+      <div class="features-grid">
+        <div class="feature-card" style="--delay:0s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <h3>Facial Recognition</h3>
+          <p>OpenCV-powered real-time face detection with landmark tracking and expression classification.</p>
+        </div>
+        <div class="feature-card" style="--delay:0.1s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-5 0v-15A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 8A2.5 2.5 0 0 1 17 10.5v9a2.5 2.5 0 0 1-5 0v-9A2.5 2.5 0 0 1 14.5 8z"/><path d="M4.5 14A2.5 2.5 0 0 1 7 16.5v3a2.5 2.5 0 0 1-5 0v-3A2.5 2.5 0 0 1 4.5 14z"/></svg>
+          </div>
+          <h3>Emotion Analytics</h3>
+          <p>Deep learning model classifies 7 core emotions with confidence scores and stress indicators.</p>
+        </div>
+        <div class="feature-card" style="--delay:0.2s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Adaptive Learning</h3>
+          <p>Quiz difficulty adjusts dynamically based on your real-time emotional and stress state.</p>
+        </div>
+        <div class="feature-card" style="--delay:0.3s">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>Session Reports</h3>
+          <p>Comprehensive performance reports with emotion timelines and personalized feedback.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section class="tech-stack">
+      <p class="tech-label">Powered By</p>
+      <div class="tech-badges">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">OpenCV</span>
+        <span class="tech-badge">TensorFlow</span>
+        <span class="tech-badge">Flask / FastAPI</span>
+        <span class="tech-badge">DeepFace</span>
+        <span class="tech-badge">NumPy</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════════════════════════ PAGE: ANALYSIS ═══════════════════════════════════ -->
+  <div class="page" id="page-analysis">
+    <div class="page-header">
+      <h2 class="page-title">Live Emotion Analysis</h2>
+      <div class="session-timer">
+        <span class="timer-dot"></span>
+        Session: <strong id="sessionTimer">00:00</strong>
+      </div>
+    </div>
+
+    <div class="analysis-layout">
+      <!-- LEFT: Webcam -->
+      <div class="webcam-panel">
+        <div class="webcam-frame" id="webcamFrame">
+          <div class="scan-line"></div>
+          <div class="corner-tl"></div>
+          <div class="corner-tr"></div>
+          <div class="corner-bl"></div>
+          <div class="corner-br"></div>
+          <div class="webcam-placeholder" id="webcamPlaceholder">
+            <div class="cam-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </div>
+            <p>Webcam Feed</p>
+            <span>Camera stream appears here when backend is connected</span>
+          </div>
+          <!-- Actual img tag for backend stream -->
+          <img id="webcamStream" src="" alt="Webcam stream" style="display:none; width:100%; height:100%; object-fit:cover; border-radius:16px;" />
+          <div class="webcam-label">
+            <span class="label-pulse"></span>
+            Live Emotion Detection
+          </div>
+          <div class="face-overlay" id="faceOverlay"></div>
+        </div>
+        <div class="cam-controls">
+          <button class="ctrl-btn" id="startCamBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+            Start Feed
+          </button>
+          <button class="ctrl-btn ctrl-danger" id="stopCamBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><rect x="9" y="9" width="6" height="6"/></svg>
+            Stop
+          </button>
+          <button class="ctrl-btn ctrl-ghost" id="snapshotBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="4"/><path d="M5 7h2l2-3h6l2 3h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg>
+            Snapshot
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Analytics Cards -->
+      <div class="analytics-panel">
+        <div class="analytics-card" id="cardEmotion">
+          <div class="card-header">
+            <span class="card-icon">😊</span>
+            <span class="card-title">Current Emotion</span>
+          </div>
+          <div class="card-value" id="currentEmotion">—</div>
+          <div class="card-sub" id="emotionSub">Awaiting detection...</div>
+          <div class="emotion-bar-row" id="emotionBars"></div>
+        </div>
+
+        <div class="analytics-card" id="cardConfidence">
+          <div class="card-header">
+            <span class="card-icon">🎯</span>
+            <span class="card-title">Confidence Level</span>
+          </div>
+          <div class="card-value" id="confidenceValue">—</div>
+          <div class="confidence-ring-wrap">
+            <svg class="confidence-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="ring-fill" cx="60" cy="60" r="50" id="confidenceRing"/>
+            </svg>
+            <span class="ring-label" id="confidenceRingLabel">0%</span>
+          </div>
+        </div>
+
+        <div class="analytics-card stress-card" id="cardStress">
+          <div class="card-header">
+            <span class="card-icon">🧠</span>
+            <span class="card-title">Stress Level</span>
+          </div>
+          <div class="stress-meter">
+            <div class="stress-track">
+              <div class="stress-fill" id="stressFill" style="width:0%"></div>
+            </div>
+            <div class="stress-labels">
+              <span>Low</span><span>Medium</span><span>High</span>
+            </div>
+          </div>
+          <div class="card-value stress-value" id="stressValue">—</div>
+        </div>
+
+        <div class="analytics-card" id="cardDifficulty">
+          <div class="card-header">
+            <span class="card-icon">⚡</span>
+            <span class="card-title">Assessment Difficulty</span>
+          </div>
+          <div class="card-value" id="difficultyValue">—</div>
+          <div class="difficulty-badges">
+            <span class="diff-badge easy" id="badgeEasy">Easy</span>
+            <span class="diff-badge medium" id="badgeMedium">Medium</span>
+            <span class="diff-badge hard" id="badgeHard">Hard</span>
+          </div>
+          <div class="card-sub">Adapts based on stress level</div>
+        </div>
+
+        <div class="analytics-card status-card">
+          <div class="ai-status">
+            <div class="status-indicator" id="aiIndicator">
+              <div class="pulse-ring"></div>
+              <div class="pulse-core"></div>
+            </div>
+            <div>
+              <div class="status-main" id="aiStatusText">AI Monitoring Inactive</div>
+              <div class="status-hint">Connect backend to activate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ PANEL -->
+    <div class="quiz-panel">
+      <div class="quiz-header">
+        <h3>Adaptive Quiz</h3>
+        <span class="quiz-badge" id="quizDiffBadge">Medium</span>
+        <span class="quiz-count" id="quizCount">Q 1 / 10</span>
+      </div>
+      <div class="quiz-question" id="quizQuestion">
+        What is the primary function of the hippocampus in the human brain?
+      </div>
+      <div class="quiz-options" id="quizOptions">
+        <button class="quiz-opt" data-idx="0">A. Motor coordination and balance</button>
+        <button class="quiz-opt" data-idx="1">B. Memory formation and spatial navigation</button>
+        <button class="quiz-opt" data-idx="2">C. Regulating heart rate and breathing</button>
+        <button class="quiz-opt" data-idx="3">D. Processing visual information</button>
+      </div>
+      <div class="quiz-footer">
+        <div class="quiz-timer-bar"><div class="quiz-timer-fill" id="quizTimerFill"></div></div>
+        <button class="btn-primary quiz-next" id="nextQuestion">
+          Next Question
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ PAGE: DASHBOARD ═══════════════════════════════════ -->
+  <div class="page" id="page-dashboard">
+    <div class="page-header">
+      <h2 class="page-title">Emotion Analytics Dashboard</h2>
+      <div class="header-actions">
+        <button class="btn-ghost btn-sm" id="refreshDashboard">↻ Refresh</button>
+        <button class="btn-primary btn-sm" id="goToReportBtn">View Report →</button>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Emotion Distribution -->
+      <div class="dash-card wide">
+        <div class="dash-card-header">
+          <h4>Emotion Distribution</h4>
+          <span class="dash-tag">Live Session</span>
+        </div>
+        <div class="emotion-dist" id="emotionDist">
+          <div class="emo-row">
+            <span class="emo-name">😊 Happy</span>
+            <div class="emo-track"><div class="emo-fill" id="emoHappy" style="width:0%;--c:#10b981"></div></div>
+            <span class="emo-pct" id="pctHappy">0%</span>
+          </div>
+          <div class="emo-row">
+            <span class="emo-name">😐 Neutral</span>
+            <div class="emo-track"><div class="emo-fill" id="emoNeutral" style="width:0%;--c:#6366f1"></div></div>
+            <span class="emo-pct" id="pctNeutral">0%</span>
+          </div>
+          <div class="emo-row">
+            <span class="emo-name">😰 Stressed</span>
+            <div class="emo-track"><div class="emo-fill" id="emoStressed" style="width:0%;--c:#f59e0b"></div></div>
+            <span class="emo-pct" id="pctStressed">0%</span>
+          </div>
+          <div class="emo-row">
+            <span class="emo-name">😢 Sad</span>
+            <div class="emo-track"><div class="emo-fill" id="emoSad" style="width:0%;--c:#3b82f6"></div></div>
+            <span class="emo-pct" id="pctSad">0%</span>
+          </div>
+          <div class="emo-row">
+            <span class="emo-name">😡 Angry</span>
+            <div class="emo-track"><div class="emo-fill" id="emoAngry" style="width:0%;--c:#ef4444"></div></div>
+            <span class="emo-pct" id="pctAngry">0%</span>
+          </div>
+          <div class="emo-row">
+            <span class="emo-name">😲 Surprised</span>
+            <div class="emo-track"><div class="emo-fill" id="emoSurprised" style="width:0%;--c:#8b5cf6"></div></div>
+            <span class="emo-pct" id="pctSurprised">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Circular Indicators -->
+      <div class="dash-card">
+        <div class="dash-card-header"><h4>Session Performance</h4></div>
+        <div class="perf-circles">
+          <div class="perf-circle-wrap">
+            <svg viewBox="0 0 100 100" class="perf-svg">
+              <circle cx="50" cy="50" r="40" class="perf-bg"/>
+              <circle cx="50" cy="50" r="40" class="perf-prog" id="perfScore" style="--pct:0"/>
+            </svg>
+            <div class="perf-label"><span id="perfScoreNum">0%</span><small>Score</small></div>
+          </div>
+          <div class="perf-circle-wrap">
+            <svg viewBox="0 0 100 100" class="perf-svg">
+              <circle cx="50" cy="50" r="40" class="perf-bg"/>
+              <circle cx="50" cy="50" r="40" class="perf-prog perf-green" id="perfAcc" style="--pct:0"/>
+            </svg>
+            <div class="perf-label"><span id="perfAccNum">0%</span><small>Accuracy</small></div>
+          </div>
+          <div class="perf-circle-wrap">
+            <svg viewBox="0 0 100 100" class="perf-svg">
+              <circle cx="50" cy="50" r="40" class="perf-bg"/>
+              <circle cx="50" cy="50" r="40" class="perf-prog perf-amber" id="perfFocus" style="--pct:0"/>
+            </svg>
+            <div class="perf-label"><span id="perfFocusNum">0%</span><small>Focus</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emotion Timeline -->
+      <div class="dash-card wide">
+        <div class="dash-card-header">
+          <h4>Emotion Timeline</h4>
+          <span class="dash-tag">Last 60s</span>
+        </div>
+        <div class="timeline-chart" id="emotionTimeline">
+          <canvas id="timelineCanvas" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="dash-card">
+        <div class="dash-card-header"><h4>Session Stats</h4></div>
+        <div class="quick-stats">
+          <div class="qstat"><span class="qstat-icon">⏱</span><div><strong id="qDuration">00:00</strong><small>Duration</small></div></div>
+          <div class="qstat"><span class="qstat-icon">❓</span><div><strong id="qQuestions">0</strong><small>Questions</small></div></div>
+          <div class="qstat"><span class="qstat-icon">✅</span><div><strong id="qCorrect">0</strong><small>Correct</small></div></div>
+          <div class="qstat"><span class="qstat-icon">🧠</span><div><strong id="qDomEmotion">—</strong><small>Dominant Emotion</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ PAGE: REPORT ═══════════════════════════════════ -->
+  <div class="page" id="page-report">
+    <div class="page-header">
+      <h2 class="page-title">Final Assessment Report</h2>
+      <div class="header-actions">
+        <button class="btn-ghost btn-sm" id="downloadReport">⬇ Download PDF</button>
+        <button class="btn-primary btn-sm" id="newSession">+ New Session</button>
+      </div>
+    </div>
+
+    <div class="report-layout">
+      <div class="report-hero-card">
+        <div class="report-avatar">🎓</div>
+        <div class="report-summary">
+          <h3 id="reportFeedback">Complete a session to see your personalized feedback.</h3>
+          <p id="reportSubFeedback">Start the live analysis to generate your report.</p>
+        </div>
+        <div class="report-score-big" id="reportScoreBig">—</div>
+      </div>
+
+      <div class="report-stats-grid">
+        <div class="report-stat-card">
+          <div class="report-stat-icon">📋</div>
+          <div class="report-stat-val" id="rQuestions">0</div>
+          <div class="report-stat-label">Questions Attempted</div>
+        </div>
+        <div class="report-stat-card">
+          <div class="report-stat-icon">✅</div>
+          <div class="report-stat-val" id="rCorrect">0</div>
+          <div class="report-stat-label">Correct Answers</div>
+        </div>
+        <div class="report-stat-card">
+          <div class="report-stat-icon">🧠</div>
+          <div class="report-stat-val" id="rStress">—</div>
+          <div class="report-stat-label">Final Stress Level</div>
+        </div>
+        <div class="report-stat-card">
+          <div class="report-stat-icon">😊</div>
+          <div class="report-stat-val" id="rDomEmotion">—</div>
+          <div class="report-stat-label">Most Frequent Emotion</div>
+        </div>
+        <div class="report-stat-card">
+          <div class="report-stat-icon">⚡</div>
+          <div class="report-stat-val" id="rDifficulty">—</div>
+          <div class="report-stat-label">Avg Difficulty</div>
+        </div>
+        <div class="report-stat-card">
+          <div class="report-stat-icon">⏱</div>
+          <div class="report-stat-val" id="rDuration">0:00</div>
+          <div class="report-stat-label">Session Duration</div>
+        </div>
+      </div>
+
+      <div class="report-breakdown">
+        <div class="breakdown-card">
+          <h4>Emotion Breakdown</h4>
+          <div class="breakdown-bars" id="reportEmoBars">
+            <div class="breakdown-row"><span>😊 Happy</span><div class="bd-track"><div class="bd-fill" style="width:0%;background:#10b981" id="rHappy"></div></div><span id="rHappyPct">0%</span></div>
+            <div class="breakdown-row"><span>😐 Neutral</span><div class="bd-track"><div class="bd-fill" style="width:0%;background:#6366f1" id="rNeutral"></div></div><span id="rNeutralPct">0%</span></div>
+            <div class="breakdown-row"><span>😰 Stressed</span><div class="bd-track"><div class="bd-fill" style="width:0%;background:#f59e0b" id="rStressed"></div></div><span id="rStressedPct">0%</span></div>
+            <div class="breakdown-row"><span>😢 Sad</span><div class="bd-track"><div class="bd-fill" style="width:0%;background:#3b82f6" id="rSad"></div></div><span id="rSadPct">0%</span></div>
+            <div class="breakdown-row"><span>😡 Angry</span><div class="bd-track"><div class="bd-fill" style="width:0%;background:#ef4444" id="rAngry"></div></div><span id="rAngryPct">0%</span></div>
+          </div>
+        </div>
+        <div class="breakdown-card">
+          <h4>AI Recommendations</h4>
+          <div class="recommendations" id="aiRecs">
+            <div class="rec-item"><span class="rec-dot" style="--rc:#10b981"></span>Complete a session to generate AI-powered recommendations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+fer
+opencv-python
+flask
+flask-cors
+tensorflow
+moviepy==1.0.3
