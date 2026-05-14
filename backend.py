@@ -29,8 +29,8 @@ def init_camera():
         cap = cv2.VideoCapture(index, cv2.CAP_DSHOW)
         if cap.isOpened():
             print(f"Opened webcam at index {index} using CAP_DSHOW")
-            cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+            cap.set(cv2.CAP_PROP_FRAME_WIDTH, 480)
+            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 360)
             return cap
         cap.release()
     print("Warning: could not open webcam on any tested index.")
@@ -57,6 +57,8 @@ latest = {
 # Last captured camera frame for periodic JPEG refresh
 latest_frame = None
 
+frame_count = 0
+
 # Session counters
 session = {
     "frames": 0,
@@ -79,40 +81,45 @@ def compute_difficulty(stress_level):
 
 # ── Background thread: continuously read webcam ───────
 def capture_loop():
-    global latest_frame
+    global latest_frame, frame_count
     while True:
         ret, frame = cap.read()
         if not ret:
             time.sleep(0.05)
             continue
 
-        frame = frame.copy()
-        result = detector.detect_emotions(frame)
+        frame_count += 1
 
+        # Frame hamesha update karo — smooth video ke liye
         with lock:
-            latest_frame = frame
-            if result:
-                face = result[0]
-                x, y, w, h = face["box"]
-                emotions = face["emotions"]
-                dominant = max(emotions, key=emotions.get)
-                confidence = round(emotions[dominant] * 100)
-                stress = compute_stress(dominant)
-                difficulty = compute_difficulty(stress)
+            latest_frame = frame.copy()
 
-                latest["emotion"] = dominant
-                latest["confidence"] = confidence
-                latest["stress_level"] = stress
-                latest["difficulty"] = difficulty
-                latest["emotion_scores"] = {k: round(v, 3) for k, v in emotions.items()}
-                latest["face_box"] = (x, y, w, h)
+        # FER sirf har 5th frame pe chalao — baaki skip
+        if frame_count % 5 == 0:
+            result = detector.detect_emotions(frame)
+            with lock:
+                if result:
+                    face = result[0]
+                    x, y, w, h = face["box"]
+                    emotions = face["emotions"]
+                    dominant = max(emotions, key=emotions.get)
+                    confidence = round(emotions[dominant] * 100)
+                    stress = compute_stress(dominant)
+                    difficulty = compute_difficulty(stress)
 
-                session["frames"] += 1
-                session["emotion_counts"][dominant] = session["emotion_counts"].get(dominant, 0) + 1
-            else:
-                latest["face_box"] = None
+                    latest["emotion"] = dominant
+                    latest["confidence"] = confidence
+                    latest["stress_level"] = stress
+                    latest["difficulty"] = difficulty
+                    latest["emotion_scores"] = {k: round(v, 3) for k, v in emotions.items()}
+                    latest["face_box"] = (x, y, w, h)
 
-        time.sleep(0.03)   # ~30 fps analysis
+                    session["frames"] += 1
+                    session["emotion_counts"][dominant] = session["emotion_counts"].get(dominant, 0) + 1
+                else:
+                    latest["face_box"] = None
+
+        time.sleep(0.01)  # 0.03 → 0.01 for more responsive video feed, still keep CPU usage reasonable
 
 # Start background thread if webcam opened successfully
 if cap is not None:
@@ -148,7 +155,7 @@ def get_frame_bytes():
             cv2.putText(frame, f"Stress: {stress}", (x, y + h + 25),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 80, 255), 2)
 
-    _, buffer = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 80])
+    _, buffer = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 60])
     return buffer.tobytes()
 
 # ── Routes ────────────────────────────────────────────
@@ -164,6 +171,23 @@ def emotion():
         data = dict(latest)
     data.pop("face_box", None)   # Don't send pixel coords to frontend
     return jsonify(data)
+
+# ── MJPEG Stream Generator ─────────────────────────────
+def generate_mjpeg():
+    while True:
+        frame_bytes = get_frame_bytes()
+        yield (b'--frame\r\n'
+               b'Content-Type: image/jpeg\r\n\r\n' +
+               frame_bytes +
+               b'\r\n')
+        time.sleep(0.05)  # ~20fps
+
+@app.route("/video_stream")
+def video_stream():
+    return Response(
+        generate_mjpeg(),
+        mimetype='multipart/x-mixed-replace; boundary=frame'
+    )
 
 @app.route("/video_feed")
 def video_feed():

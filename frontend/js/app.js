@@ -175,7 +175,7 @@ function startCamera() {
   streamEl.style.display = 'block';
   placeholder.style.display = 'none';
   refreshCameraFrame();
-  AppState.videoRefreshInterval = setInterval(refreshCameraFrame, 500);
+  streamEl.src = `${API.BASE_URL}/video_stream`;
 
   AppState.isMonitoring = true;
   document.getElementById('startCamBtn').disabled = true;
@@ -197,12 +197,9 @@ function startCamera() {
 }
 
 function stopCamera() {
-  if (AppState.videoRefreshInterval) {
-    clearInterval(AppState.videoRefreshInterval);
-    AppState.videoRefreshInterval = null;
-  }
   const streamEl = document.getElementById('webcamStream');
-  streamEl.src = ''; streamEl.style.display = 'none';
+  streamEl.src = ''; 
+  streamEl.style.display = 'none';
   document.getElementById('webcamPlaceholder').style.display = 'flex';
   AppState.isMonitoring = false;
   document.getElementById('startCamBtn').disabled = false;
